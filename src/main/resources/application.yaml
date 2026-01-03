@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: authenticate-keycloack
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081/realms/spring-boot-realm-dev
+          jwk-set-uri: http://localhost:8081/realms/spring-boot-realm-dev/protocol/openid-connect/certs
+loggin:
+  level:
+    org:
+      keycloack: DEBUG
+jwt:
+  auth:
+    converter:
+      principle-attribute: preferred_username
+      resource-id: spring-boot-dev-rest-api
+      
